@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="et">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" type="text/css" href="styles.css" />
+    <title>E-Pood</title>
+  </head>
+
+  <body>
+    <div class="xp-desktop">
+      <header class="xp-taskbar">
+        <div class="xp-start">
+          <span class="xp-start-dot"></span>
+          <span class="xp-start-text">Start</span>
+        </div>
+        <div class="xp-taskbar-title">E-Pood XP</div>
+        <div class="xp-tray">
+          <span class="xp-tray-dot"></span>
+          <span id="xpClock">🕒</span>
+        </div>
+      </header>
+
+      <main class="xp-window-wrap">
+        <section class="xp-window">
+          <div class="xp-titlebar">
+            <div class="xp-title">
+              <span class="xp-icon">🛒</span>
+              <span>E-Pood</span>
+            </div>
+            <div class="xp-controls">
+              <button class="xp-winbtn" aria-label="Minimize">—</button>
+              <button class="xp-winbtn" aria-label="Maximize">▢</button>
+              <button class="xp-winbtn xp-close" aria-label="Close">✕</button>
+            </div>
+          </div>
+
+          <div class="xp-content">
+            <header id="shop-header">
+              <h1 id="logo">ePood</h1>
+              <nav>
+                <ul id="nav-links">
+                  <li><a class="primary" href="#" id="nav-home">Home</a></li>
+                  <li>
+                    <a class="primary" href="#" id="nav-favorites"
+                      >Favorites (<span id="fav-count">0</span>)</a
+                    >
+                  </li>
+                  <li>
+                    <a class="btn" href="#" id="nav-cart"
+                      >Cart (<span id="cart-count">0</span>)</a
+                    >
+                  </li>
+                </ul>
+              </nav>
+            </header>
+
+            <main>
+              <div id="category-bar" class="category-bar"></div>
+              <section id="main-section"></section>
+              <section id="products-container" class="products-container"></section>
+            </main>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      const el = document.getElementById("xpClock");
+      function tick() {
+        const d = new Date();
+        const hh = String(d.getHours()).padStart(2, "0");
+        const mm = String(d.getMinutes()).padStart(2, "0");
+        if (el) el.textContent = `${hh}:${mm}`;
+      }
+      tick();
+      setInterval(tick, 1000 * 10);
+    </script>
+
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
